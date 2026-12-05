@@ -36,20 +36,21 @@ uint64_t pmmGetFreePageCount()
 
 void pmmInit()
 {
-    uint64_t hhdm = g_hhdm_req.response->offset; /* This should probably be global */
+    uint64_t hhdm = GetHhdmOffset();
     uint64_t total_memory = 0;
+    struct limine_memmap_response* mmapResponse = GetMemmapResponse();
 
     struct limine_memmap_entry* mme = NULL;
 
-    if(g_hhdm_req.response == NULL || g_mmap_request.response == NULL)
+    if(hhdm == NULL || mmapResponse == NULL)
     {
         kprintf("pmm.c: Cannot get memory requests.");
         return;
     }
 
-    for(size_t i = 0; i < g_mmap_request.response->entry_count; i++ )
+    for(size_t i = 0; i < mmapResponse->entry_count; i++ )
     {
-        struct limine_memmap_entry* entry = g_mmap_request.response->entries[i];
+        struct limine_memmap_entry* entry = mmapResponse->entries[i];
 
         if(entry->type == LIMINE_MEMMAP_USABLE)
             total_memory += entry->length;
@@ -64,9 +65,9 @@ void pmmInit()
     size_t bitmap_size = (pmm_max_pages + 7) / 8; /* Stores size of bitmap in bytes  */
     bitmap_size = ALIGN_UP(bitmap_size, sizeof(uint32_t));
 
-    for(size_t i = 0; i < g_mmap_request.response->entry_count; i++)
+    for(size_t i = 0; i < mmapResponse->entry_count; i++)
     {
-        struct limine_memmap_entry* entry = g_mmap_request.response->entries[i];
+        struct limine_memmap_entry* entry = mmapResponse->entries[i];
         
         if(entry->type != LIMINE_MEMMAP_USABLE || entry->length < bitmap_size)
             continue;
@@ -91,9 +92,9 @@ void pmmInit()
     /* All memory marked as used initially */
     memset(pmm_mem_map, 0xff, bitmap_size);
 
-    for(size_t i = 0; i < g_mmap_request.response->entry_count; i++)
+    for(size_t i = 0; i < mmapResponse->entry_count; i++)
     {
-        struct limine_memmap_entry* entry = g_mmap_request.response->entries[i];
+        struct limine_memmap_entry* entry = mmapResponse->entries[i];
         
         if(entry->type == LIMINE_MEMMAP_USABLE)
         {

@@ -48,7 +48,7 @@ void vmmInit()
 {
     
     uint64_t bits = getAddressWidth();
-    uint64_t offset = g_hhdm_req.response->offset;
+    uint64_t offset = GetHhdmOffset();
 
     max_phys_address = bits & 0xFF;
     max_linear_address = bits >> 8 & 0xFF;
@@ -145,12 +145,14 @@ void vmmMapPage(physaddr_t physical, virtaddr_t virtual, uint64_t flags)
 
 uint64_t vmmPhysicalToVirtual(physaddr_t physical)
 {
-    virtaddr_t virtual = physical + g_hhdm_req.response->offset;
+    uint64_t offset = GetHhdmOffset();
+    virtaddr_t virtual = physical + offset;
     return virtual;
 }
 
 uint64_t vmmVirtualToPhysical(virtaddr_t virtual)
 {
-    physaddr_t physical = virtual - g_hhdm_req.response->offset;
+    uint64_t offset = GetHhdmOffset();
+    physaddr_t physical = virtual - offset;
     return physical;
 }

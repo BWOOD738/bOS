@@ -176,6 +176,8 @@ void kmain(void)
 
     font.glyph_buffer = (void *)((uint64_t)file->address + sizeof(psf1_header_t));
     
+    BootloaderInit();
+
     initTerminal(&t, &fb, &font);
     global_terminal = &t;
     
@@ -211,7 +213,7 @@ void kmain(void)
 
     kprintf("Initializing heap..\n");
 
-    void* heap_start = (void*)0x100000 + g_hhdm_req.response->offset;
+    void* heap_start = (void*)0x100000 + GetHhdmOffset();
     size_t heap_size = 16 * 1024 * 1024;
 
     slobInit(heap_start, heap_size);
