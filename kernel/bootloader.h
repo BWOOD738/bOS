@@ -9,6 +9,8 @@ since defining it in a header causes linker issues when included in multiple fil
 extern uint64_t _kernel_start;
 extern uint64_t _kernel_end;
 
-extern volatile struct limine_hhdm_request g_hhdm_req;
-extern volatile struct limine_memmap_request g_mmap_request;
+void BootloaderInit();
 
+uint64_t GetHhdmOffset();
+struct limine_memmap_response* GetMemmapResponse(); 
+struct limine_rsdp_response* GetRsdpResponse();
