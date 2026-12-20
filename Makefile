@@ -9,7 +9,7 @@ LD := ld
 
 # x86_64 specific flags
 CFLAGS := -ffreestanding -Wall -Wextra -O1 -g -I. \
-          -std=gnu99 -nostdlib \
+          -std=gnu23 -nostdlib \
           -fno-stack-protector -fno-stack-check \
           -fno-PIC -ffunction-sections -fdata-sections \
           -mcmodel=large -mno-red-zone -mgeneral-regs-only # Should enable SSE instructions 
