@@ -1,5 +1,4 @@
 #include "pic.h"
-#include "io.h"
 
 void sendEoi(uint8_t irq)
 {
@@ -13,27 +12,27 @@ void sendEoi(uint8_t irq)
 void initPIC()
 {
     outb(PIC1_CMD, ICW1_INIT | ICW1_ICW4);
-    ioWait();
+    IoWait();
     outb(PIC2_CMD, ICW1_INIT | ICW1_ICW4);
-    ioWait();
+    IoWait();
     outb(PIC1_DATA, 0x20);
-    ioWait();
+    IoWait();
     outb(PIC2_DATA, 0x28);
-    ioWait();
+    IoWait();
     outb(PIC2_DATA, 1 << CASECADE_IRQ);
-    ioWait();
+    IoWait();
     outb(PIC2_DATA, 2);
-    ioWait();
+    IoWait();
 
     outb(PIC1_DATA, ICW4_8086);
-    ioWait();
+    IoWait();
     outb(PIC2_DATA, ICW4_8086);
-    ioWait();
+    IoWait();
 
     outb(PIC1_DATA, 0);
-    ioWait();
+    IoWait();
     outb(PIC2_DATA, 0);
-    ioWait();
+    IoWait();
 }
 
 void irqMask(uint8_t irq)
