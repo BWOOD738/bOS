@@ -19,10 +19,10 @@ void IoWait()
     outb(0x80, 0);
 }
 
-NORETURN void _AssertFailed(const char* x, const char* line, const char* file)
+NORETURN void AssertFailed(const char* x, const char* file, int line)
 {
     asm volatile("cli");
-    kprintf("[Assert Failed!] Expr: %s, Line: %s, File: %s, Function: %s\n");
+    kprintf("[Assert Failed!] Expression: %s, File: %s Line: %d\n", x, file, line);
 
     for(;;)
         asm volatile("hlt");

@@ -29,7 +29,6 @@ static struct limine_rsdp_response* g_rsdp;
 
 void BootloaderInit()
 {
-    /* In future: ASSERT(g_hhdm_req not null) */
 
     if(!g_hhdm_req.response)
     {
