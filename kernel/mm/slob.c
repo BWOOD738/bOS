@@ -26,7 +26,7 @@ static slob_t slob_allocator;
 #define SLOB_MINIMUM_BLOCK_SIZE (sizeof(slob_header_t) + 8)
 #define SLOB_ALIGNMENT 8
 
-static inline size_t align_size(size_t size) 
+static inline size_t AlignSize(size_t size) 
 {
     return (size + SLOB_ALIGNMENT - 1) & ~(SLOB_ALIGNMENT - 1);
 }
@@ -62,7 +62,7 @@ void* slobAlloc(size_t size)
         return NULL;
     }
     
-    size = align_size(size);
+    size = AlignSize(size);
     size_t total_needed = size + sizeof(slob_header_t);
     
     

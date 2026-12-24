@@ -11,7 +11,6 @@
 #include "kernel/lib/memory.h"
 #include "kernel/bootloader.h"
 #include "kernel/psf1.h"
-#include "kernel/assert.h"
 
 // Set the base revision to 6, this is recommended as this is the latest
 // base revision described by the Limine boot protocol specification.
