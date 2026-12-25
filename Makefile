@@ -84,7 +84,7 @@ run: build-iso
 # Debug mode in QEMU
 debug: build-iso
 	@echo "Starting QEMU in debug mode..."
-	@qemu-system-x86_64 -cdrom $(ISO_NAME) -s -S -no-reboot -no-shutdown
+	@qemu-system-x86_64 -cdrom $(ISO_NAME) -s -S -d int -no-reboot -no-shutdown
 
 analyze: 
 	scan-build make

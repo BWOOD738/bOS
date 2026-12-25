@@ -41,7 +41,7 @@ typedef struct
     bool overwrite;
 } terminal_t;
 
-void initTerminal(terminal_t* terminal, framebuffer_t* framebuffer, psf1_font_t* psf1_font);
+void initTerminal(terminal_t* terminal, framebuffer_t* framebuffer, const psf1_font_t* psf1_font);
 void print(terminal_t* terminal, const char* string);
 void clear(terminal_t* terminal, uint32_t color, bool reset);
 void newLine();

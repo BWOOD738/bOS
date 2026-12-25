@@ -1,6 +1,6 @@
 #pragma once
 
-#include <stddef.h>
+#include "types.h"
 
 typedef struct 
 {
@@ -10,3 +10,6 @@ typedef struct
     unsigned int height;
     unsigned int pixels_per_scan_line;
 } framebuffer_t;
+
+framebuffer_t FramebufferInit(void* baseAddress, unsigned int width, 
+    unsigned int height, uint64_t pitch);
