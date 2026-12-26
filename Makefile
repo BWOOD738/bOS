@@ -3,7 +3,7 @@ OS_NAME := bOS
 ISO_NAME := $(OS_NAME).iso
 KERNEL_BIN := $(OS_NAME).elf
 
-CC := /home/bw/opt/cross/bin/x86_64-elf-gcc
+CC := $(HOME)/opt/cross/bin/x86_64-elf-gcc
 AS := nasm
 LD := ld
 
