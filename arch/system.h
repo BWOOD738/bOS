@@ -6,3 +6,5 @@ void outb(unsigned short int port, unsigned char value);
 unsigned char inb(unsigned short int port);
 
 void IoWait();
+
+void Halt();

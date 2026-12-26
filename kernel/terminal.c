@@ -2,17 +2,12 @@
 
 /* TODO: Scroll function */
 
-static uint32_t glyphCount(const psf1_font_t* font)
-{
-    /* psf1 mode bit 0: 1 => 512 glyphs, 0 => 256 glyphs. */
-    return (font->psf1_header->mode & 0x01) ? 512u : 256u;
-}
 
-void initTerminal(terminal_t* terminal, framebuffer_t* framebuffer, psf1_font_t* psf1_font)
+void initTerminal(terminal_t* terminal, framebuffer_t* framebuffer, const psf1_font_t* psf1_font)
 {
     if (terminal == NULL || framebuffer == NULL || psf1_font == NULL) 
     {
-        asm volatile("hlt");
+        asm volatile("cli; hlt");
     }
 
     terminal->text_color =  0xffffffff;
@@ -28,8 +23,10 @@ static void putcTerminal(terminal_t* terminal, char chr, unsigned int xoff, unsi
 {
     uint64_t char_height = terminal->psf1_font->psf1_header->charsize;
 
-    if (chr >= glyphCount(terminal->psf1_font))
-        return;
+    if (chr >= GlyphCount(terminal->psf1_font))
+    {
+        return; /* silent return */
+    }
     /* Dont read past glyph buffer width or height */
     if (xoff + 8 > terminal->fb->width ||
         yoff + char_height > terminal->fb->height)
