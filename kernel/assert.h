@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "kernel/attributes.h"
 
 /* Static assertions are already a keyword for C23, no need to implement the macro here. */
 

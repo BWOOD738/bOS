@@ -4,15 +4,11 @@
 #include "limine.h"
 #include "kernel/bootloader.h"
 
-#define PAGES_PER_BYTE 0x8
-#define PAGE_ALIGN PAGE_SIZE
-
 static uint64_t pmm_mem_size;
 static uint64_t pmm_used_pages;
 static uint64_t pmm_max_pages;
 
 static uint32_t* pmm_mem_map;
-
 
 size_t pmmGetMemorySize()
 {
@@ -88,6 +84,7 @@ void pmmInit()
 
     uint64_t bitmap_phys = ALIGN_UP(mme->base, PAGE_SIZE);
     pmm_mem_map = (uint32_t*)(bitmap_phys + hhdm); /* could set hhdm to hhdm_req.response->offset initially instead of 0*/
+   
     /* Should look into skipping the first 1-2 MB since Limine puts some important stuff there */
     /* All memory marked as used initially */
     memset(pmm_mem_map, 0xff, bitmap_size);

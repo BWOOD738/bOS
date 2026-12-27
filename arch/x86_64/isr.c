@@ -1,7 +1,7 @@
 #include "isr.h"
 #include "kernel/lib/kprintf.h"
 #include "arch/system.h"
-#include "kernel/pic.h"
+#include "pic.h"
 
 char* exceptions[] = 
 {

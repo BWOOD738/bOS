@@ -3,10 +3,10 @@
 #include "kernel/lib/kprintf.h"
 
 
-typedef struct slob_header
+typedef struct slob_header_s
 {
     uint32_t size;
-    struct slob_header* next;
+    struct slob_header_s* next;
     bool free;
 } slob_header_t;
 

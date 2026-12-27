@@ -3,20 +3,20 @@ OS_NAME := bOS
 ISO_NAME := $(OS_NAME).iso
 KERNEL_BIN := $(OS_NAME).elf
 
-CC := /home/bw/opt/cross/bin/x86_64-elf-gcc
+CC := $(HOME)/opt/cross/bin/x86_64-elf-gcc
 AS := nasm
 LD := ld
 
-# x86_64 specific flags
-CFLAGS := -ffreestanding -Wall -Wextra -O1 -g -I. \
+CFLAGS := -I. $(patsubst %,-I%,$(shell find arch kernel -type d)) \
+		  -ffreestanding -Wall -Wextra -O1 -g \
           -std=gnu23 -nostdlib \
           -fno-stack-protector -fno-stack-check \
           -fno-PIC -ffunction-sections -fdata-sections \
-          -mcmodel=large -mno-red-zone -mgeneral-regs-only # Should enable SSE instructions 
+          -mcmodel=large -mno-red-zone -mgeneral-regs-only # Should enable SSE instructions before removing this flag 
 
 LDFLAGS := -m elf_x86_64 -static -T linker.ld
 ASFLAGS := -f elf64
-# Exclude gdt source code for now and just use Limine GDT
+
 C_SOURCES := $(shell find . -name "*.c" -not -path "./limine/*" )
 S_SOURCES := $(shell find . -name "*.s" -not -path "./limine/*")
 
@@ -25,7 +25,6 @@ C_OBJECTS := $(patsubst %.c, build/%.o, $(C_SOURCES))
 S_OBJECTS := $(patsubst %.s, build/%.o, $(S_SOURCES))
 OBJECTS   := $(C_OBJECTS) $(S_OBJECTS)
 
-# --- Rules ---
 
 .PHONY: all clean iso run build-iso limine
 
@@ -84,7 +83,7 @@ run: build-iso
 # Debug mode in QEMU
 debug: build-iso
 	@echo "Starting QEMU in debug mode..."
-	@qemu-system-x86_64 -cdrom $(ISO_NAME) -s -S -no-reboot -no-shutdown
+	@qemu-system-x86_64 -cdrom $(ISO_NAME) -s -S -d int -no-reboot -no-shutdown
 
 analyze: 
 	scan-build make
