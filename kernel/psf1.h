@@ -1,7 +1,6 @@
 #pragma once 
 
 #include "types.h"
-#include "limine.h"
 
 /* File for the psf1 font header structs. This was moved from terminal.h so that the terminal header file focuses only on 
    terminal logic.

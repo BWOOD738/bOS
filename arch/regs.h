@@ -32,7 +32,7 @@ inline uint64_t readCR3()
 
 inline uint64_t writeCR3(uint64_t value)
 {
-    asm volatile("movq %0, %%cr0" :: "r"(value) : "memory");
+    asm volatile("movq %0, %%cr3" :: "r"(value) : "memory");
     return value;
 }
 

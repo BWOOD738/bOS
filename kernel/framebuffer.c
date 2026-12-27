@@ -1,6 +1,6 @@
 #include "framebuffer.h"
 
-framebuffer_t FramebufferInit(void *baseAddress, unsigned int width, unsigned int height, uint64_t pitch)
+framebuffer_t FramebufferInit(void* baseAddress, unsigned int width, unsigned int height, uint64_t pitch)
 {
     return (framebuffer_t)
     {

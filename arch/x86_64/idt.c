@@ -1,5 +1,5 @@
 #include "idt.h"
-#include "kernel/pic.h"
+#include "pic.h"
 
 
 #define MAX_DESCRIPTORS 256

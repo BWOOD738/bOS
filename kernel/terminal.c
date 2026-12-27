@@ -103,6 +103,4 @@ void clear(terminal_t* terminal, uint32_t color, bool reset)
         terminal->cursor_pos.x = 0;
         terminal->cursor_pos.y = 0;
     }
-
-    return;
 }

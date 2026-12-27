@@ -1,8 +1,8 @@
 #include "mm.h"
-#include "kernel/bootloader.h"
+#include "bootloader.h"
 #include "types.h"
-#include "kernel/lib/kprintf.h"
-#include "kernel/lib/memory.h"
+#include "kprintf.h"
+#include "memory.h"
 #include "arch/regs.h"
 
 /*
@@ -103,8 +103,8 @@ void vmmMapPage(physaddr_t physical, virtaddr_t virtual, uint64_t flags)
 
     if(!(pml4->entries[PML4_INDEX(virtual)] & PAGE_PRESENT))
     {
-        uint64_t pdpte_phys = (uint64_t)pmmAllocPage();
-        uint64_t* pdpte = (uint64_t*)vmmPhysicalToVirtual(pdpte_phys);
+        physaddr_t pdpte_phys = (uint64_t)pmmAllocPage();
+        virtaddr_t* pdpte = (uint64_t*)vmmPhysicalToVirtual(pdpte_phys);
 
         memset(pdpte, 0, PAGE_SIZE);
         pml4->entries[PML4_INDEX(virtual)] = pdpte_phys | PAGE_PRESENT | PAGE_WRITABLE;
@@ -115,8 +115,8 @@ void vmmMapPage(physaddr_t physical, virtaddr_t virtual, uint64_t flags)
 
     if(!(pdpt->entries[PDPT_INDEX(virtual)] & PAGE_PRESENT))
     {
-        uint64_t pde_phys = (uint64_t)pmmAllocPage();
-        uint64_t* pde = (uint64_t*)vmmPhysicalToVirtual(pde_phys);
+        physaddr_t pde_phys = (uint64_t)pmmAllocPage();
+        virtaddr_t* pde = (uint64_t*)vmmPhysicalToVirtual(pde_phys);
 
         memset(pde, 0, PAGE_SIZE);
         pdpt->entries[PDPT_INDEX(virtual)] = pde_phys | PAGE_PRESENT | PAGE_WRITABLE;
@@ -126,9 +126,9 @@ void vmmMapPage(physaddr_t physical, virtaddr_t virtual, uint64_t flags)
 
     if(!(pd->entries[PD_INDEX(virtual)] & PAGE_PRESENT))
     {
-        uint64_t pte_phys = (uint64_t)pmmAllocPage();
+        physaddr_t pte_phys = (uint64_t)pmmAllocPage();
 
-        uint64_t* pte = (uint64_t*)vmmPhysicalToVirtual(pte_phys);
+        virtaddr_t* pte = (uint64_t*)vmmPhysicalToVirtual(pte_phys);
 
         memset(pte, 0, PAGE_SIZE);
         pd->entries[PD_INDEX(virtual)] = (uint64_t)pte_phys | PAGE_PRESENT | PAGE_WRITABLE;

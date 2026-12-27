@@ -1,7 +1,7 @@
 #include "system.h"
-#include "kernel/assert.h"
-#include "kernel/lib/kprintf.h"
-#include "kernel/attributes.h"
+#include "assert.h"
+#include "kprintf.h"
+#include "attributes.h"
 
 void outb(short unsigned int port, unsigned char value)
 {
@@ -30,7 +30,7 @@ void AssertFailed(const char* x, const char* file, int line)
         asm volatile("hlt");
 }
 
-void Halt(void)
+NORETURN void Halt(void)
 {
     for (;;)
     {

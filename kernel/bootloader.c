@@ -98,7 +98,7 @@ struct limine_rsdp_response* GetRsdpResponse()
 {
     return g_Rsdp;
 }
-/* Should be const framebuffer_t? */
+/* Should this be const framebuffer_t? */
 framebuffer_t* GetFramebuffer()
 {
     return &g_Framebuffer;
