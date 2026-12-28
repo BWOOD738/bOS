@@ -1,6 +1,6 @@
 #include "mm.h"
-#include "kernel/lib/memory.h"
-#include "kernel/lib/kprintf.h"
+#include "memory.h"
+#include "kprintf.h"
 
 
 typedef struct slob_header_s
@@ -72,7 +72,7 @@ void* slobAlloc(size_t size)
     /* Find the first fit */
     slob_header_t* current = slob_allocator.free_list;
     slob_header_t* previous = NULL;
-    
+
     while (current != NULL) 
     {
         if (current->free && current->size >= total_needed)    
@@ -162,6 +162,8 @@ void slobFree(void* p)
     slob_header_t* current = slob_allocator.free_list;
     slob_header_t* previous = NULL;
     
+    bool alreadyInList = false;
+
     while (current != NULL) 
     {
         /* Check if current block is adjacent to freed block */
@@ -170,6 +172,7 @@ void slobFree(void* p)
             /* merge current with block with previous block */
             current->size += block->size;
             block = current;  
+            alreadyInList = true;
             continue;
         }
         
@@ -194,10 +197,9 @@ void slobFree(void* p)
     }
     
     /* Add block to free list (if not already there from merge)*/
-    if (block->free && block != slob_allocator.free_list) 
+    if (!alreadyInList) 
     {
-        block->next = slob_allocator.free_list;
-        slob_allocator.free_list = block;
+        block->next = current;
     }
 }
 
