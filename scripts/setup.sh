@@ -14,13 +14,11 @@ GNU_MIRROR="${GNU_MIRROR:-https://ftpmirror.gnu.org}"
 KEEP_BUILD="${KEEP_BUILD:-0}"
 
 APT_PACKAGES=(
-    # Needed to build the cross compiler (OSDev wiki)
+
     build-essential bison flex libgmp3-dev libmpc-dev libmpfr-dev texinfo libisl-dev
     # Needed to download and unpack the sources
     ca-certificates curl xz-utils zstd
-    # Needed by the bOS Makefile: assemble, fetch Limine, make the ISO
     nasm git xorriso
-    # make run / make debug / make analyze
     qemu-system-x86 qemu-system-gui gdb clang-tools
 )
 
